@@ -1,0 +1,19 @@
+configuration:
+  printer:
+    name: Printer
+    description: >-
+      BLE name or address of the printer. Leave empty to use the first compatible printer
+      found (it is remembered after the first connection).
+  label_size:
+    name: Label size
+    description: Default label size in mm (width x height), e.g. 50x16.
+  autoconnect:
+    name: Connect on start
+    description: Connect to the printer when the add-on starts and reconnect when it drops.
+  publish_sensor:
+    name: Publish sensor
+    description: >-
+      Keep sensor.label_printer up to date. Turn off if you use the Label Printer integration,
+      which provides its own entities.
+network:
+  8765/tcp: HTTP API (/api/v1) for scripts on the local network. Requires a token.

@@ -1,0 +1,12 @@
+{
+  "domain": "label_printer",
+  "name": "BLE Thermal Label Printer",
+  "codeowners": ["@mhmt"],
+  "config_flow": true,
+  "documentation": "https://github.com/mhmt/ble-thermal-printer-ha",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/mhmt/ble-thermal-printer-ha/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

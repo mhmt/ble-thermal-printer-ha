@@ -1,0 +1,19 @@
+configuration:
+  printer:
+    name: Yazıcı
+    description: >-
+      Yazıcının BLE adı ya da adresi. Boş bırakılırsa bulunan ilk uyumlu yazıcı kullanılır
+      (ilk bağlantıdan sonra hatırlanır).
+  label_size:
+    name: Etiket boyutu
+    description: Varsayılan etiket boyutu (mm, genişlik x yükseklik), örn. 50x16.
+  autoconnect:
+    name: Açılışta bağlan
+    description: Add-on başlarken yazıcıya bağlan, bağlantı koparsa yeniden bağlan.
+  publish_sensor:
+    name: Sensör yayınla
+    description: >-
+      sensor.label_printer'ı güncel tut. Kendi entity'lerini sağlayan Label Printer
+      entegrasyonunu kullanıyorsanız kapatın.
+network:
+  8765/tcp: Yerel ağdaki script'ler için HTTP API (/api/v1). Token gerekir.

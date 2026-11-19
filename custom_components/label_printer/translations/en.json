@@ -1,0 +1,213 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Label printer add-on",
+        "description": "Connect to the BLE Thermal Label Printer add-on. Create a token with the **Print** permission in the add-on's web interface (**API** button).",
+        "data": {
+          "url": "Add-on API URL",
+          "token": "API token"
+        },
+        "data_description": {
+          "url": "Inside Home Assistant the add-on is reachable at its hostname on port 8765 (the default works for the add-on from this repository).",
+          "token": "Starts with btp_"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New API token",
+        "description": "The token for {url} was rejected. Create a new one in the add-on's web interface.",
+        "data": {
+          "token": "API token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Can't reach the add-on. Is it running, and is the URL correct?",
+      "invalid_auth": "The token is invalid or was revoked",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This add-on is already set up",
+      "reauth_successful": "The token was updated"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "ready": "Ready",
+          "printing": "Printing",
+          "not_ready": "Not ready",
+          "connecting": "Connecting",
+          "disconnected": "Disconnected"
+        },
+        "state_attributes": {
+          "errors": {
+            "name": "Errors"
+          },
+          "printer": {
+            "name": "Printer"
+          },
+          "label_size": {
+            "name": "Label size"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Bluetooth connection"
+      },
+      "problem": {
+        "name": "Problem"
+      }
+    },
+    "image": {
+      "last_label": {
+        "name": "Last label"
+      }
+    },
+    "notify": {
+      "label": {
+        "name": "Print text"
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "text": "Text",
+        "qr": "QR",
+        "barcode": "Barcode",
+        "image": "Image"
+      }
+    },
+    "font_style": {
+      "options": {
+        "bold": "Bold",
+        "regular": "Regular",
+        "mono": "Monospace"
+      }
+    },
+    "align": {
+      "options": {
+        "center": "Center",
+        "left": "Left",
+        "right": "Right"
+      }
+    },
+    "caption_side": {
+      "options": {
+        "right": "Right",
+        "bottom": "Below"
+      }
+    }
+  },
+  "services": {
+    "print": {
+      "name": "Print label",
+      "description": "Prints a label now. Fails if the printer is not connected or not ready.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Printer",
+          "description": "Needed only when more than one printer is set up."
+        },
+        "kind": {
+          "name": "Type",
+          "description": "Label type."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Text of a text label."
+        },
+        "data": {
+          "name": "QR / barcode data",
+          "description": "Content of the QR code or barcode."
+        },
+        "caption": {
+          "name": "Caption",
+          "description": "Text next to a QR code."
+        },
+        "image_path": {
+          "name": "Image file",
+          "description": "Image label: a file in an allowed directory (allowlist_external_dirs), e.g. /config/www/logo.png."
+        },
+        "preview": {
+          "name": "Preview only",
+          "description": "Don't print; only show the label in the Last label image entity."
+        },
+        "copies": {
+          "name": "Copies",
+          "description": "Number of copies (1-10)."
+        },
+        "width_mm": {
+          "name": "Width",
+          "description": "Label width (default: the add-on's label size)."
+        },
+        "height_mm": {
+          "name": "Height",
+          "description": "Label height."
+        },
+        "margin_mm": {
+          "name": "Margin",
+          "description": "Empty space around the content."
+        },
+        "rotate": {
+          "name": "Rotate",
+          "description": "Rotate the content (degrees)."
+        },
+        "border": {
+          "name": "Border",
+          "description": "Draw a frame."
+        },
+        "invert": {
+          "name": "Invert",
+          "description": "White on black."
+        },
+        "density": {
+          "name": "Density",
+          "description": "Print darkness 1-15 (default: the printer's setting)."
+        },
+        "font_style": {
+          "name": "Font",
+          "description": "Font style of text labels."
+        },
+        "font_size": {
+          "name": "Font size",
+          "description": "Fixed size; empty fits the text to the label."
+        },
+        "align": {
+          "name": "Alignment",
+          "description": "Text alignment."
+        },
+        "caption_side": {
+          "name": "Caption position",
+          "description": "Caption to the right of or below the QR code."
+        },
+        "barcode_kind": {
+          "name": "Barcode type",
+          "description": "Symbology, e.g. code128 or ean13."
+        },
+        "show_text": {
+          "name": "Barcode digits",
+          "description": "Print the digits under the bars."
+        },
+        "dither": {
+          "name": "Dithering",
+          "description": "Better for photos; turn off for logos and line art."
+        }
+      },
+      "sections": {
+        "label": {
+          "name": "Label",
+          "description": "Size and layout"
+        },
+        "style": {
+          "name": "Style",
+          "description": "Font, alignment and barcode options"
+        }
+      }
+    }
+  }
+}

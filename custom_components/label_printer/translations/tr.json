@@ -1,0 +1,213 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Etiket yazıcısı add-on'u",
+        "description": "BLE Thermal Label Printer add-on'una bağlanın. Add-on'un web arayüzünde (**API** butonu) **Baskı** yetkili bir token oluşturun.",
+        "data": {
+          "url": "Add-on API adresi",
+          "token": "API token'ı"
+        },
+        "data_description": {
+          "url": "Home Assistant içinde add-on'a kendi adıyla 8765 portundan ulaşılır (bu repodaki add-on için varsayılan değer çalışır).",
+          "token": "btp_ ile başlar"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Yeni API token'ı",
+        "description": "{url} için token reddedildi. Add-on'un web arayüzünde yeni bir token oluşturun.",
+        "data": {
+          "token": "API token'ı"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Add-on'a ulaşılamıyor. Çalışıyor mu, adres doğru mu?",
+      "invalid_auth": "Token geçersiz ya da iptal edilmiş",
+      "unknown": "Beklenmeyen hata"
+    },
+    "abort": {
+      "already_configured": "Bu add-on zaten kurulu",
+      "reauth_successful": "Token güncellendi"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Durum",
+        "state": {
+          "ready": "Hazır",
+          "printing": "Yazdırıyor",
+          "not_ready": "Hazır değil",
+          "connecting": "Bağlanıyor",
+          "disconnected": "Bağlı değil"
+        },
+        "state_attributes": {
+          "errors": {
+            "name": "Hatalar"
+          },
+          "printer": {
+            "name": "Yazıcı"
+          },
+          "label_size": {
+            "name": "Etiket boyutu"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Bluetooth bağlantısı"
+      },
+      "problem": {
+        "name": "Sorun"
+      }
+    },
+    "image": {
+      "last_label": {
+        "name": "Son etiket"
+      }
+    },
+    "notify": {
+      "label": {
+        "name": "Metin bas"
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "text": "Metin",
+        "qr": "QR",
+        "barcode": "Barkod",
+        "image": "Resim"
+      }
+    },
+    "font_style": {
+      "options": {
+        "bold": "Kalın",
+        "regular": "Normal",
+        "mono": "Eş aralıklı"
+      }
+    },
+    "align": {
+      "options": {
+        "center": "Orta",
+        "left": "Sol",
+        "right": "Sağ"
+      }
+    },
+    "caption_side": {
+      "options": {
+        "right": "Sağda",
+        "bottom": "Altta"
+      }
+    }
+  },
+  "services": {
+    "print": {
+      "name": "Etiket bas",
+      "description": "Etiketi hemen basar. Yazıcı bağlı ya da hazır değilse hata verir.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Yazıcı",
+          "description": "Yalnızca birden fazla yazıcı kuruluysa gerekir."
+        },
+        "kind": {
+          "name": "Tür",
+          "description": "Etiket türü."
+        },
+        "text": {
+          "name": "Metin",
+          "description": "Metin etiketinin yazısı."
+        },
+        "data": {
+          "name": "QR / barkod verisi",
+          "description": "QR kodun ya da barkodun içeriği."
+        },
+        "caption": {
+          "name": "Açıklama",
+          "description": "QR kodun yanındaki yazı."
+        },
+        "image_path": {
+          "name": "Resim dosyası",
+          "description": "Resim etiketi: izin verilen bir dizindeki dosya (allowlist_external_dirs), örn. /config/www/logo.png."
+        },
+        "preview": {
+          "name": "Yalnızca önizleme",
+          "description": "Basma; etiketi yalnızca Son etiket görselinde göster."
+        },
+        "copies": {
+          "name": "Kopya",
+          "description": "Kopya sayısı (1-10)."
+        },
+        "width_mm": {
+          "name": "Genişlik",
+          "description": "Etiket genişliği (varsayılan: add-on'un etiket boyutu)."
+        },
+        "height_mm": {
+          "name": "Yükseklik",
+          "description": "Etiket yüksekliği."
+        },
+        "margin_mm": {
+          "name": "Kenar boşluğu",
+          "description": "İçeriğin etrafındaki boşluk."
+        },
+        "rotate": {
+          "name": "Döndür",
+          "description": "İçeriği döndür (derece)."
+        },
+        "border": {
+          "name": "Çerçeve",
+          "description": "Çerçeve çiz."
+        },
+        "invert": {
+          "name": "Ters renk",
+          "description": "Siyah üstüne beyaz."
+        },
+        "density": {
+          "name": "Koyuluk",
+          "description": "Baskı koyuluğu 1-15 (varsayılan: yazıcının ayarı)."
+        },
+        "font_style": {
+          "name": "Yazı tipi",
+          "description": "Metin etiketlerinin yazı tipi."
+        },
+        "font_size": {
+          "name": "Yazı boyutu",
+          "description": "Sabit boyut; boşsa yazı etikete sığdırılır."
+        },
+        "align": {
+          "name": "Hizalama",
+          "description": "Metin hizalaması."
+        },
+        "caption_side": {
+          "name": "Açıklama konumu",
+          "description": "Açıklama QR kodun sağında ya da altında."
+        },
+        "barcode_kind": {
+          "name": "Barkod türü",
+          "description": "Barkod türü, örn. code128 ya da ean13."
+        },
+        "show_text": {
+          "name": "Barkod rakamları",
+          "description": "Rakamları çubukların altına bas."
+        },
+        "dither": {
+          "name": "Tramlama",
+          "description": "Fotoğraflar için daha iyi; logolar için kapatın."
+        }
+      },
+      "sections": {
+        "label": {
+          "name": "Etiket",
+          "description": "Boyut ve düzen"
+        },
+        "style": {
+          "name": "Stil",
+          "description": "Yazı tipi, hizalama ve barkod seçenekleri"
+        }
+      }
+    }
+  }
+}

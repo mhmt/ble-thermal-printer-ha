@@ -1,0 +1,97 @@
+print:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: label_printer
+    kind:
+      required: true
+      default: text
+      selector:
+        select:
+          translation_key: kind
+          options: [text, qr, barcode, image]
+    text:
+      example: "Hello\nWorld"
+      selector:
+        text:
+          multiline: true
+    data:
+      example: "https://example.com"
+      selector:
+        text:
+    caption:
+      selector:
+        text:
+    image_path:
+      example: /config/www/logo.png
+      selector:
+        text:
+    preview:
+      default: false
+      selector:
+        boolean:
+    copies:
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 10
+          mode: box
+    label:
+      collapsed: true
+      fields:
+        width_mm:
+          selector:
+            number: { min: 10, max: 60, step: 1, unit_of_measurement: mm, mode: box }
+        height_mm:
+          selector:
+            number: { min: 5, max: 200, step: 1, unit_of_measurement: mm, mode: box }
+        margin_mm:
+          selector:
+            number: { min: 0, max: 10, step: 0.5, unit_of_measurement: mm, mode: box }
+        rotate:
+          selector:
+            select:
+              options: ["0", "90", "180", "270"]
+        border:
+          selector:
+            boolean:
+        invert:
+          selector:
+            boolean:
+        density:
+          selector:
+            number: { min: 1, max: 15, mode: box }
+    style:
+      collapsed: true
+      fields:
+        font_style:
+          selector:
+            select:
+              translation_key: font_style
+              options: [bold, regular, mono]
+        font_size:
+          selector:
+            number: { min: 6, max: 300, unit_of_measurement: px, mode: box }
+        align:
+          selector:
+            select:
+              translation_key: align
+              options: [center, left, right]
+        caption_side:
+          selector:
+            select:
+              translation_key: caption_side
+              options: [right, bottom]
+        barcode_kind:
+          selector:
+            select:
+              custom_value: true
+              options: [code128, ean13, ean8, code39, upca, itf]
+        show_text:
+          selector:
+            boolean:
+        dither:
+          selector:
+            boolean:

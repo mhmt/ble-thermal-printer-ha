@@ -2,7 +2,7 @@ ARG BUILD_FROM=ghcr.io/home-assistant/base-python:3.14-alpine3.24
 FROM ${BUILD_FROM}
 
 # The printer client (https://github.com/mhmt/ble-thermal-printer), pinned to a commit.
-ARG CLIENT_REF=93c5328a80a4cce2715b8e4536b1affb16f711e1
+ARG CLIENT_REF=v0.2.0
 
 # Build tools are only used if a dependency has no prebuilt wheel for this platform.
 RUN apk add --no-cache font-dejavu \

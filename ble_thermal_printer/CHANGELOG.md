@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Use the ble-thermal-printer v0.2.0 release instead of a development commit. No functional changes.
+
 ## 0.1.3
 
 - Split labels: two half-size labels on one, side by side or stacked, with the same or separate text (`split`, `text2`, `split_gap_mm`, `flip2`, `split_line`). Useful for cable flags.

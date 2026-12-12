@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Split labels: two half-size labels on one, side by side or stacked, with the same or separate text (`split`, `text2`, `split_gap_mm`, `flip2`, `split_line`). Useful for cable flags.
+
 ## 0.1.2
 
 - Fix the sidebar panel showing "refused to connect": the page now allows being framed by Home Assistant.

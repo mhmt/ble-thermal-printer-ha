@@ -51,6 +51,8 @@ actions:
 | `image`, `dither` | A `data:image/png;base64,…` URL; dithering for photos |
 | `width_mm`, `height_mm` | Label size (default: the `label_size` option) |
 | `margin_mm`, `rotate`, `border`, `invert` | Margin, 0/90/180/270, frame, white on black |
+| `split` | `left_right` or `top_bottom`: two half-size labels on one (e.g. cable flags). Both halves show the same content unless `text2` is given |
+| `text2`, `split_gap_mm`, `flip2`, `split_line` | Second half's text (text labels), blank gap between the halves in mm, second half upside down, dashed cut/fold line (default on) |
 | `density`, `copies` | 1–15 (default: the printer's setting), 1–10 |
 
 The add-on answers with a `label_printer_printed` event (`request_id`, `kind`, `copies`, `width_mm`, `height_mm`) or a `label_printer_print_failed` event (`request_id` and `error` with `code`, `params`, `text`). If the printer is not connected or not ready (cover open, out of paper), the print fails immediately; it is not queued.

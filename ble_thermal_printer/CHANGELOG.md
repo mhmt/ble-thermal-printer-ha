@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
+- Fix connecting when BlueZ reports `br-connection-profile-unavailable` (`org.bluez.Error.NotAvailable`): the add-on now falls back to Bluetooth LE for every Bluetooth Classic connect error (ble-thermal-printer v0.2.1).
+
 ## 0.1.4
 
 - Use the ble-thermal-printer v0.2.0 release instead of a development commit. No functional changes.
